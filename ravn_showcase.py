@@ -13,6 +13,7 @@ LOGO_PATH = RAVN_DIR / "misc" / "logo.png"
 EXAMPLES = [
     "triangle",
     "debugdraw",
+    "imgui",
 ]
 
 

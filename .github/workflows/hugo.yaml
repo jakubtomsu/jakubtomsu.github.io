@@ -86,6 +86,10 @@ jobs:
           test -n "$LIB_DIR"
           cp -a "$LIB_DIR/." .
 
+      - name: Build ImGui
+        working-directory: ravn/imgui
+        run: odin run build -- -clone -wasm
+
       - name: Build RAVN showcase
         env:
           LD_LIBRARY_PATH: ${{ github.workspace }}
