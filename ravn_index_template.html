@@ -3,68 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RAVN Examples</title>
+  <title>RAVN</title>
   <style>
-    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f0f10;
-      color: #e8e8ea;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 3rem;
+      font-family: 'Inconsolata', consolas, monospace;
+      font-size: 100%;
+      margin: auto;
+      padding: 20px;
+      max-width: 720px;
+      text-align: left;
+      background-color: #050a12;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.5;
+      color: #ced9ed;
     }
-    header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid #26262a;
-      padding-bottom: 0.75rem;
+
+    h1, h2, h3, h4, h5, h6, strong, b {
+      color: #ced9ed;
     }
-    h1 { font-size: 1.5rem; margin: 0; letter-spacing: 0.02em; }
-    .back { color: #9a9aa2; text-decoration: none; font-size: 0.9rem; }
-    .back:hover { color: #fff; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1rem;
+
+    h1 {
+      margin-top: 24px;
+      margin-bottom: 10px;
     }
-    .card {
-      display: block;
+
+    h2 {
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+
+    a {
+      display: inline-block;
+      color: #20d379;
+      padding: 0px 2px;
+    }
+
+    ul a:visited {
+      color: #1c865e;
+    }
+
+    a:visited:hover {
+      color: #04080f;
+    }
+
+    a:not(.title):hover {
+      color: #04080f;
+      background-color: #2cc64e;
+      box-shadow: 0 0 0 2px #2cc64e;
+    }
+
+    .title {
       text-decoration: none;
-      color: inherit;
-      background: #18181b;
-      border: 1px solid #2a2a30;
-      border-radius: 6px;
-      overflow: hidden;
-      transition: border-color 120ms ease, transform 120ms ease;
+      border: 0;
     }
-    .card:hover { border-color: #70707a; transform: translateY(-2px); }
-    .thumb { aspect-ratio: 16 / 9; background: #121215; overflow: hidden; }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #66666f;
-      font-family: ui-monospace, monospace;
+
+    nav {
+      margin-bottom: 24px;
+    }
+
+    nav a {
+      margin-right: 10px;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .hero {
+      text-align: center;
+      margin: 48px 0;
+    }
+
+    .logo {
+      width: 180px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #028566;
+      margin: 0 0 16px;
+    }
+
+    blockquote {
+      border-left: 1px solid #81899e;
+      color: #81899e;
+      margin: 20px 0;
+      padding-left: 20px;
+    }
+
+    blockquote.warning {
+      border-left-color: #eba613;
+      color: #eba613;
+    }
+
+    blockquote.warning strong {
+      color: #eba613;
+    }
+
+    code {
+      padding: 2px 5px;
+      color: #ccccd0;
+      background-color: #1c2536;
+    }
+
+    ul {
+      list-style: none;
+      margin-left: 0;
+      padding-left: 0;
+    }
+
+    li {
+      padding-left: 0;
+      text-indent: 0;
+      margin-bottom: 4px;
+    }
+
+    ul li:before {
+      content: ">" !important;
+      padding-right: 16px;
+    }
+
+    ul.packages {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 4px 16px;
+    }
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      color: #71859e;
       font-size: 0.9rem;
     }
-    .meta { padding: 0.65rem 0.85rem; }
-    .name { font-weight: 600; font-size: 0.95rem; }
   </style>
 </head>
 <body>
   <header>
-    <h1>RAVN Examples</h1>
-    <a class="back" href="../">&larr; jakubtomsu.github.io</a>
+    <nav>
+      <a href="../">&larr; Home</a>
+      <a href="https://github.com/jakubtomsu/ravn">GitHub</a>
+      <a href="https://discord.com/invite/wn5jMMMYe4">Discord</a>
+      <a href="https://github.com/jakubtomsu/ravn/blob/main/CHEATSHEET.md">Cheatsheet</a>
+    </nav>
   </header>
-  <main class="grid">
-__cards
-  </main>
+
+  <main>
+    <div class="hero" style="display: flex; align-items: center; gap: 40px;">
+      <a class="title" href="https://github.com/jakubtomsu/ravn">
+        <img class="logo" src="./logo.png" alt="RAVN logo" style="width: 128px; max-width: 100%; height: auto;">
+      </a>
+      <div style="text-align: left;">
+        <p>
+          RAVN is a collection of lightweight libraries for game and engine development
+          in the <a href="https://odin-lang.org">Odin</a> programming language.
+        </p>
+      </div>
+    </div>
+    
+    
+    <h2>Live Browser Examples</h2>
+    <p>Requires a WebGPU-capable browser.</p>
+    <ul>
+__examples
+    </ul>
+    
+    <h2>Core Packages</h2>
+    <p>See the <a href="https://github.com/jakubtomsu/ravn/blob/main/CHEATSHEET.md">Cheatsheet</a> for a quick API overview.</p>
+    <ul class="packages">
+      <li><a href="https://github.com/jakubtomsu/ravn/tree/main/base">base</a></li>
+      <li><a href="https://github.com/jakubtomsu/ravn/tree/main/gpu">gpu</a></li>
+      <li><a href="https://github.com/jakubtomsu/ravn/tree/main/platform">platform</a></li>
+      <li><a href="https://github.com/jakubtomsu/ravn/tree/main/audio">audio</a></li>
+      <li><a href="https://github.com/jakubtomsu/ravn/tree/main/scene">scene</a></li>
+      <li><a href="https://github.com/jakubtomsu/ravn/tree/main/shaderc">shaderc</a></li>
+      <li><a href="https://github.com/jakubtomsu/ravn/tree/main/bvh">bvh</a></li>
+      <li><a href="https://github.com/jakubtomsu/ravn/tree/main/geom">geom</a></li>
+      <li><a href="https://github.com/jakubtomsu/ravn/tree/main/coll">coll</a></li>
+      <li><a href="https://github.com/jakubtomsu/ravn/tree/main/entities">entities</a></li>
+    </ul>
+    <p>More utility packages can be found on Github</p>
+
 </body>
 </html>
