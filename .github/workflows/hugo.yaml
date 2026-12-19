@@ -57,9 +57,9 @@ jobs:
       - name: Install Odin dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang llvm
-          # Add any extra libraries `shaderc` needs on Linux here
-
+          sudo apt-get install -y clang llvm lld
+          which wasm-ld && wasm-ld --version
+          
       - name: Set up Odin
         run: |
           git clone https://github.com/odin-lang/Odin.git --depth 1 --single-branch --branch=master "${{ runner.temp }}/Odin"
