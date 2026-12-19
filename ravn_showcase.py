@@ -74,7 +74,7 @@ def main() -> None:
         target = example_dir.as_posix()
         dest = (SITE_DIR / name).resolve()
 
-        run(["odin", "run", shaderc_pkg, "--", target])
+        run(["odin", "run", shaderc_pkg, "--", target, "-target:WGSL"])
         run([
             "odin", "run", web_export_pkg, "--", target,
             f"-out:{dest}", f"-title:RAVN - {name}",
