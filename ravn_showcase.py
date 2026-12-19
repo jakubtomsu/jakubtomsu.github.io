@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 RAVN_DIR = Path("ravn")
-SITE_DIR = Path("_site")
+SITE_DIR = Path("_ravn_site")
 TEMPLATE_PATH = Path(__file__).with_name("ravn_index_template.html")
 
 EXAMPLES = [
