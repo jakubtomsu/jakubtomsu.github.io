@@ -68,14 +68,11 @@ jobs:
           "${{ runner.temp }}/Odin/odin" version
 
       - name: Build RAVN showcase
-        working-directory: ravn
         run: |
-          # Adjust the script path if ravn_showcase.py lives inside the ravn repo instead
-          python3 "$GITHUB_WORKSPACE/ravn_showcase.py"
-          mkdir -p "$GITHUB_WORKSPACE/public/ravn"
-          cp -r _ravn_site/. "$GITHUB_WORKSPACE/public/ravn/"
-      # End RAVN showcase
-
+          python3 ravn_showcase.py
+          mkdir -p public/ravn
+          cp -r _ravn_site/. public/ravn/
+          
       - name: Upload artifact
         id: deployment
         uses: actions/upload-pages-artifact@v3
