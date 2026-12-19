@@ -50,8 +50,9 @@ def main() -> None:
     if shutil.which("odin") is None:
         fail("'odin' not found on PATH")
 
-    if os.name == "nt" and not Path("slang-compiler.dll").is_file():
-        fail(f"Missing slang-compiler.dll in {Path.cwd()}")
+    slang_lib = "slang-compiler.dll" if os.name == "nt" else "libslang.so"
+    if not Path(slang_lib).is_file():
+        fail(f"Missing {slang_lib} in {Path.cwd()}")
 
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     if "__cards" not in template:

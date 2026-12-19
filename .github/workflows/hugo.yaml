@@ -67,12 +67,20 @@ jobs:
           echo "${{ runner.temp }}/Odin" >> "$GITHUB_PATH"
           "${{ runner.temp }}/Odin/odin" version
 
+      - name: Install Slang
+        run: |
+          curl -fL "https://github.com/shader-slang/slang/releases/download/v<VERSION>/slang-<VERSION>-linux-x86_64.tar.gz" -o "${{ runner.temp }}/slang.tar.gz"
+          tar -xzf "${{ runner.temp }}/slang.tar.gz" -C "${{ runner.temp }}"
+          cp -a "${{ runner.temp }}/lib/." .
+
       - name: Build RAVN showcase
+        env:
+          LD_LIBRARY_PATH: ${{ github.workspace }}
         run: |
           python3 ravn_showcase.py
           mkdir -p public/ravn
           cp -r _ravn_site/. public/ravn/
-          
+
       - name: Upload artifact
         id: deployment
         uses: actions/upload-pages-artifact@v3
