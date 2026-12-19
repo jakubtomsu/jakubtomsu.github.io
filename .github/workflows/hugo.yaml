@@ -1,34 +1,25 @@
-# Sample workflow for building and deploying a Hugo site to GitHub Pages
 name: Deploy Hugo site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches:
       - main
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
-# Default to bash
 defaults:
   run:
     shell: bash
 
 jobs:
-  # Build job
   build:
     runs-on: ubuntu-latest
     env:
@@ -58,13 +49,39 @@ jobs:
             --gc \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      # RAVN showcase
+      - name: Clone RAVN
+        run: git clone --depth 1 https://github.com/jakubtomsu/ravn.git ravn
+
+      - name: Install Odin dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang llvm
+          # Add any extra libraries `shaderc` needs on Linux here
+
+      - name: Set up Odin
+        run: |
+          git clone https://github.com/odin-lang/Odin.git --depth 1 --single-branch --branch=master "${{ runner.temp }}/Odin"
+          make -C "${{ runner.temp }}/Odin"
+          echo "${{ runner.temp }}/Odin" >> "$GITHUB_PATH"
+          "${{ runner.temp }}/Odin/odin" version
+
+      - name: Build RAVN showcase
+        working-directory: ravn
+        run: |
+          # Adjust the script path if ravn_showcase.py lives inside the ravn repo instead
+          python3 "$GITHUB_WORKSPACE/ravn_showcase.py"
+          mkdir -p "$GITHUB_WORKSPACE/public/ravn"
+          cp -r _ravn_site/. "$GITHUB_WORKSPACE/public/ravn/"
+      # End RAVN showcase
+
       - name: Upload artifact
         id: deployment
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
-  # Deployment job
   deploy:
     environment:
       name: github-pages

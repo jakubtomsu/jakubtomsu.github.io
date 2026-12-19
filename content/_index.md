@@ -4,22 +4,24 @@ menu: "main"
 weight: 1
 ---
 
-Hey! I make indie games and also tinker with custom engines in [Odin](https://odin-lang.org).
+Hey! I make indie games and tinker with custom engines in [Odinlang](https://odin-lang.org). I'm also interested in GPU programming, compilers, FPGAs and hardware design.
 
-I'm working on a brutal retro roguelite [BEHEADER](https://jakubtomsu.github.io/beheader).
-I also made a tiny sci-fi artillery game [Solar Storm](https://jakubtomsu.github.io/solarstorm).
+I'm currently working on [RAVN](https://jakubtomsu.github.io/ravn), a collection of libraries for the joy of game and engine development.
 
-### Links
-[Patreon](https://www.patreon.com/jakubtomsu)
-[Discord Server](https://discord.com/invite/wn5jMMMYe4)
+Few years ago I made a tiny sci-fi artillery game called [Solar Storm](https://jakubtomsu.github.io/solarstorm), and now I'm working on a few secret game projects.
+
+---
+
+[Discord](https://discord.com/invite/wn5jMMMYe4)
 [Steam Developer](https://store.steampowered.com/developer/jakubtomsu)
 [itch.io](https://jakubtomsu.itch.io/)
 [Github](https://github.com/jakubtomsu)
 [Twitter](https://twitter.com/jakubtomsu_)
 [YouTube](https://youtube.com/@jakubtomsu)
+[Patreon](https://www.patreon.com/jakubtomsu)
 
 
-### Other Cool Blogs
+#### Also check out
 - [Make Games With Derek](https://www.derekyu.com/makegames/)
 - [The ryg blog](https://fgiesen.wordpress.com/)
 - [Voxagon blog](https://blog.voxagon.se/)

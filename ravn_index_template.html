@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAVN Examples</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f0f10;
+      color: #e8e8ea;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #26262a;
+      padding-bottom: 0.75rem;
+    }
+    h1 { font-size: 1.5rem; margin: 0; letter-spacing: 0.02em; }
+    .back { color: #9a9aa2; text-decoration: none; font-size: 0.9rem; }
+    .back:hover { color: #fff; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #18181b;
+      border: 1px solid #2a2a30;
+      border-radius: 6px;
+      overflow: hidden;
+      transition: border-color 120ms ease, transform 120ms ease;
+    }
+    .card:hover { border-color: #70707a; transform: translateY(-2px); }
+    .thumb { aspect-ratio: 16 / 9; background: #121215; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #66666f;
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+    }
+    .meta { padding: 0.65rem 0.85rem; }
+    .name { font-weight: 600; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RAVN Examples</h1>
+    <a class="back" href="../">&larr; jakubtomsu.github.io</a>
+  </header>
+  <main class="grid">
+__cards
+  </main>
+</body>
+</html>

@@ -13,3 +13,6 @@ hugo.linux
 
 # Temporary lock file while building
 /.hugo_build.lock
+
+_ravn_site/
+ravn/

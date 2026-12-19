@@ -23,7 +23,7 @@ enableRobotsTXT = true
 # see https://gohugo.io/content-management/multilingual/
 [languages]
   [languages.en]
-    title = "Jakub's tech blog"
+    title = "Jakub's blog"
     languageName = "en-US"
     LanguageCode = "en-US"
     contentDir = "content"
